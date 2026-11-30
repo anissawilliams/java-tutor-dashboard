@@ -648,8 +648,8 @@ const JavaTutorDashboard = () => {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={surveyData} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                    <XAxis type="number" domain={[0, 5]} />
-                    <YAxis dataKey="metric" type="category" width={100} />
+                    <XAxis type="number" domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} allowDataOverflow />
+                    <YAxis dataKey="metric" type="category" width={120} />
                     <Tooltip />
                     <Legend />
                     <Bar dataKey="character" fill={COLORS.character} name="Character Scaffolded" />
