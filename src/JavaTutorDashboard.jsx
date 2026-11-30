@@ -190,7 +190,7 @@ const styles = {
 };
 
 const COLORS = {
-  character: '#6366f1',
+  Persona: '#6366f1',
   nonChar: '#22c55e',
   direct: '#f97316'
 };
@@ -199,50 +199,50 @@ const JavaTutorDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
 
   const conditionData = [
-    { name: 'Character Scaffolded', shortName: 'Character', n: 23, score: 68.7, scoreSD: 23.5, duration: 9.1, messages: 19.7, engagement: 3.65, understanding: 3.74, wouldUseAgain: 82 },
-    { name: 'Non-Character Scaffolded', shortName: 'Non-Char', n: 18, score: 72.2, scoreSD: 15.1, duration: 8.7, messages: 20.8, engagement: 3.78, understanding: 3.78, wouldUseAgain: 78 },
+    { name: 'Persona Scaffolded', shortName: 'Persona', n: 23, score: 68.7, scoreSD: 23.5, duration: 9.1, messages: 19.7, engagement: 3.65, understanding: 3.74, wouldUseAgain: 82 },
+    { name: 'Non-Persona Scaffolded', shortName: 'Non-Persona', n: 18, score: 72.2, scoreSD: 15.1, duration: 8.7, messages: 20.8, engagement: 3.78, understanding: 3.78, wouldUseAgain: 78 },
     { name: 'Direct Chat', shortName: 'Direct', n: 16, score: 55.0, scoreSD: 27.8, duration: 17.6, messages: 31.9, engagement: 2.81, understanding: 3.38, wouldUseAgain: 75 }
   ];
 
   const questionData = [
-    { question: 'Q1', difficulty: 1, overall: 84, character: 87, nonChar: 94, direct: 69 },
-    { question: 'Q2', difficulty: 2, overall: 77, character: 83, nonChar: 100, direct: 44 },
-    { question: 'Q3', difficulty: 3, overall: 53, character: 52, nonChar: 50, direct: 56 },
-    { question: 'Q4', difficulty: 2, overall: 35, character: 35, nonChar: 28, direct: 44 },
-    { question: 'Q5', difficulty: 4, overall: 81, character: 87, nonChar: 89, direct: 62 }
+    { question: 'Q1', difficulty: 1, overall: 84, Persona: 87, nonChar: 94, direct: 69 },
+    { question: 'Q2', difficulty: 2, overall: 77, Persona: 83, nonChar: 100, direct: 44 },
+    { question: 'Q3', difficulty: 3, overall: 53, Persona: 52, nonChar: 50, direct: 56 },
+    { question: 'Q4', difficulty: 2, overall: 35, Persona: 35, nonChar: 28, direct: 44 },
+    { question: 'Q5', difficulty: 4, overall: 81, Persona: 87, nonChar: 89, direct: 62 }
   ];
 
   const difficultyByCondition = [
-    { difficulty: 'Level 1', character: 87, nonChar: 94, direct: 69 },
-    { difficulty: 'Level 2', character: 59, nonChar: 64, direct: 44 },
-    { difficulty: 'Level 3', character: 52, nonChar: 50, direct: 56 },
-    { difficulty: 'Level 4', character: 87, nonChar: 89, direct: 62 }
+    { difficulty: 'Level 1', Persona: 87, nonChar: 94, direct: 69 },
+    { difficulty: 'Level 2', Persona: 59, nonChar: 64, direct: 44 },
+    { difficulty: 'Level 3', Persona: 52, nonChar: 50, direct: 56 },
+    { difficulty: 'Level 4', Persona: 87, nonChar: 89, direct: 62 }
   ];
 
   const surveyData = [
-    { metric: 'Engagement', character: 3.65, nonChar: 3.78, direct: 2.81 },
-    { metric: 'Helpfulness', character: 3.65, nonChar: 3.22, direct: 3.25 },
-    { metric: 'Understanding', character: 3.74, nonChar: 3.78, direct: 3.38 },
-    { metric: 'vs Other AI', character: 3.57, nonChar: 3.83, direct: 3.12 }
+    { metric: 'Engagement', Persona: 3.65, nonChar: 3.78, direct: 2.81 },
+    { metric: 'Helpfulness', Persona: 3.65, nonChar: 3.22, direct: 3.25 },
+    { metric: 'Understanding', Persona: 3.74, nonChar: 3.78, direct: 3.38 },
+    { metric: 'vs Other AI', Persona: 3.57, nonChar: 3.83, direct: 3.12 }
   ];
 
   const scoreDistData = [
-    { range: '0-20%', character: 1, nonChar: 0, direct: 3 },
-    { range: '21-40%', character: 4, nonChar: 1, direct: 4 },
-    { range: '41-60%', character: 8, nonChar: 7, direct: 4 },
-    { range: '61-80%', character: 4, nonChar: 8, direct: 3 },
-    { range: '81-100%', character: 6, nonChar: 2, direct: 2 }
+    { range: '0-20%', Persona: 1, nonChar: 0, direct: 3 },
+    { range: '21-40%', Persona: 4, nonChar: 1, direct: 4 },
+    { range: '41-60%', Persona: 8, nonChar: 7, direct: 4 },
+    { range: '61-80%', Persona: 4, nonChar: 8, direct: 3 },
+    { range: '81-100%', Persona: 6, nonChar: 2, direct: 2 }
   ];
 
   const scatterData = [
-    ...[[5.8, 20], [7.3, 100], [7.6, 100], [8.1, 80], [6.6, 60], [7.1, 40], [8.7, 60], [6.8, 100], [17.0, 100], [8.5, 60], [7.4, 80], [7.1, 60], [11.8, 40], [14.1, 60], [10.0, 60], [13.0, 100], [15.1, 40], [7.2, 80], [11.4, 80], [13.1, 60], [3.1, 40], [7.9, 60]].map(([d, s]) => ({ duration: d, score: s, condition: 'Character' })),
-    ...[[10.8, 100], [10.1, 80], [11.6, 80], [9.8, 40], [16.1, 60], [7.8, 80], [9.7, 80], [4.1, 100], [8.2, 60], [5.6, 80], [10.8, 80], [6.6, 60], [8.0, 60], [9.3, 60], [7.4, 80], [4.3, 80], [6.6, 60], [6.7, 60], [8.1, 100]].map(([d, s]) => ({ duration: d, score: s, condition: 'Non-Char' })),
+    ...[[5.8, 20], [7.3, 100], [7.6, 100], [8.1, 80], [6.6, 60], [7.1, 40], [8.7, 60], [6.8, 100], [17.0, 100], [8.5, 60], [7.4, 80], [7.1, 60], [11.8, 40], [14.1, 60], [10.0, 60], [13.0, 100], [15.1, 40], [7.2, 80], [11.4, 80], [13.1, 60], [3.1, 40], [7.9, 60]].map(([d, s]) => ({ duration: d, score: s, condition: 'Persona' })),
+    ...[[10.8, 100], [10.1, 80], [11.6, 80], [9.8, 40], [16.1, 60], [7.8, 80], [9.7, 80], [4.1, 100], [8.2, 60], [5.6, 80], [10.8, 80], [6.6, 60], [8.0, 60], [9.3, 60], [7.4, 80], [4.3, 80], [6.6, 60], [6.7, 60], [8.1, 100]].map(([d, s]) => ({ duration: d, score: s, condition: 'Non-Persona' })),
     ...[[16.8, 100], [16.4, 40], [19.2, 40], [17.2, 60], [18.4, 100], [17.2, 80], [17.7, 60], [15.6, 40], [16.1, 0], [20.1, 20], [19.4, 60], [17.3, 80], [17.4, 60], [18.4, 40], [16.5, 20], [17.9, 80]].map(([d, s]) => ({ duration: d, score: s, condition: 'Direct' }))
   ];
 
   const efficiencyData = [
-    { name: 'Character', efficiency: 7.5 },
-    { name: 'Non-Char', efficiency: 8.3 },
+    { name: 'Persona', efficiency: 7.5 },
+    { name: 'Non-Persona', efficiency: 8.3 },
     { name: 'Direct', efficiency: 3.1 }
   ];
 
@@ -288,9 +288,9 @@ const JavaTutorDashboard = () => {
         {/* Summary Cards */}
         <div style={styles.cardGrid}>
           <StatCard title="Total Participants" value="67" subtitle="57 completed" color="#374151" />
-          <StatCard title="Best Avg Score" value="72.2%" subtitle="Non-Character Scaffolded" color="#22c55e" />
-          <StatCard title="Fastest Completion" value="8.7 min" subtitle="Non-Character Scaffolded" color="#6366f1" />
-          <StatCard title="Highest Engagement" value="3.78" subtitle="Non-Character Scaffolded" color="#f97316" />
+          <StatCard title="Best Avg Score" value="72.2%" subtitle="Non-Persona Scaffolded" color="#22c55e" />
+          <StatCard title="Fastest Completion" value="8.7 min" subtitle="Non-Persona Scaffolded" color="#6366f1" />
+          <StatCard title="Highest Engagement" value="3.78" subtitle="Non-Persona Scaffolded" color="#f97316" />
         </div>
 
         {/* Tabs */}
@@ -341,7 +341,7 @@ const JavaTutorDashboard = () => {
                       <Tooltip formatter={(value) => [`${value} min`, 'Duration']} />
                       <Bar dataKey="duration" radius={[4, 4, 0, 0]}>
                         {conditionData.map((entry, index) => (
-                          <Cell key={index} fill={index === 0 ? COLORS.character : index === 1 ? COLORS.nonChar : COLORS.direct} />
+                          <Cell key={index} fill={index === 0 ? COLORS.Persona : index === 1 ? COLORS.nonChar : COLORS.direct} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -360,7 +360,7 @@ const JavaTutorDashboard = () => {
                       <Tooltip formatter={(value) => [`${value} messages`, 'Avg Messages']} />
                       <Bar dataKey="messages" radius={[4, 4, 0, 0]}>
                         {conditionData.map((entry, index) => (
-                          <Cell key={index} fill={index === 0 ? COLORS.character : index === 1 ? COLORS.nonChar : COLORS.direct} />
+                          <Cell key={index} fill={index === 0 ? COLORS.Persona : index === 1 ? COLORS.nonChar : COLORS.direct} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -402,8 +402,8 @@ const JavaTutorDashboard = () => {
                     <YAxis />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="character" fill={COLORS.character} name="Character Scaffolded" />
-                    <Bar dataKey="nonChar" fill={COLORS.nonChar} name="Non-Character Scaffolded" />
+                    <Bar dataKey="Persona" fill={COLORS.Persona} name="Persona Scaffolded" />
+                    <Bar dataKey="nonChar" fill={COLORS.nonChar} name="Non-Persona Scaffolded" />
                     <Bar dataKey="direct" fill={COLORS.direct} name="Direct Chat" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -420,8 +420,8 @@ const JavaTutorDashboard = () => {
                     <YAxis type="number" dataKey="score" name="Score" unit="%" domain={[0, 100]} />
                     <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                     <Legend />
-                    <Scatter name="Character Scaffolded" data={scatterData.filter(d => d.condition === 'Character')} fill={COLORS.character} />
-                    <Scatter name="Non-Char Scaffolded" data={scatterData.filter(d => d.condition === 'Non-Char')} fill={COLORS.nonChar} />
+                    <Scatter name="Persona Scaffolded" data={scatterData.filter(d => d.condition === 'Persona')} fill={COLORS.Persona} />
+                    <Scatter name="Non-Persona Scaffolded" data={scatterData.filter(d => d.condition === 'Non-Persona')} fill={COLORS.nonChar} />
                     <Scatter name="Direct Chat" data={scatterData.filter(d => d.condition === 'Direct')} fill={COLORS.direct} />
                   </ScatterChart>
                 </ResponsiveContainer>
@@ -435,7 +435,7 @@ const JavaTutorDashboard = () => {
               {conditionData.map((cond, i) => (
                 <div key={cond.shortName} style={styles.chartCard}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                    <div style={{ width: 12, height: 12, borderRadius: '50%', background: i === 0 ? COLORS.character : i === 1 ? COLORS.nonChar : COLORS.direct }}></div>
+                    <div style={{ width: 12, height: 12, borderRadius: '50%', background: i === 0 ? COLORS.Persona : i === 1 ? COLORS.nonChar : COLORS.direct }}></div>
                     <h3 style={{ fontWeight: '600', color: '#1f2937' }}>{cond.shortName}</h3>
                     <span style={{ fontSize: '12px', color: '#9ca3af', marginLeft: 'auto' }}>n={cond.n}</span>
                   </div>
@@ -472,8 +472,8 @@ const JavaTutorDashboard = () => {
                     <YAxis domain={[0, 100]} />
                     <Tooltip formatter={(value) => [`${value}%`, 'Correct']} />
                     <Legend />
-                    <Bar dataKey="character" fill={COLORS.character} name="Character Scaffolded" />
-                    <Bar dataKey="nonChar" fill={COLORS.nonChar} name="Non-Character Scaffolded" />
+                    <Bar dataKey="Persona" fill={COLORS.Persona} name="Persona Scaffolded" />
+                    <Bar dataKey="nonChar" fill={COLORS.nonChar} name="Non-Persona Scaffolded" />
                     <Bar dataKey="direct" fill={COLORS.direct} name="Direct Chat" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -489,8 +489,8 @@ const JavaTutorDashboard = () => {
                       <th style={styles.th}>Question</th>
                       <th style={{ ...styles.th, textAlign: 'center' }}>Difficulty</th>
                       <th style={{ ...styles.th, textAlign: 'center' }}>Overall</th>
-                      <th style={{ ...styles.th, textAlign: 'center', color: COLORS.character }}>Character</th>
-                      <th style={{ ...styles.th, textAlign: 'center', color: COLORS.nonChar }}>Non-Char</th>
+                      <th style={{ ...styles.th, textAlign: 'center', color: COLORS.Persona }}>Persona</th>
+                      <th style={{ ...styles.th, textAlign: 'center', color: COLORS.nonChar }}>Non-Persona</th>
                       <th style={{ ...styles.th, textAlign: 'center', color: COLORS.direct }}>Direct</th>
                     </tr>
                   </thead>
@@ -500,7 +500,7 @@ const JavaTutorDashboard = () => {
                         <td style={{ ...styles.td, fontWeight: '500' }}>{q.question}</td>
                         <td style={{ ...styles.td, textAlign: 'center' }}>{getDifficultyBadge(q.difficulty)}</td>
                         <td style={{ ...styles.td, textAlign: 'center', fontWeight: '600' }}>{q.overall}%</td>
-                        <td style={{ ...styles.td, textAlign: 'center' }}>{q.character}%</td>
+                        <td style={{ ...styles.td, textAlign: 'center' }}>{q.Persona}%</td>
                         <td style={{ ...styles.td, textAlign: 'center' }}>{q.nonChar}%</td>
                         <td style={{ ...styles.td, textAlign: 'center' }}>{q.direct}%</td>
                       </tr>
@@ -520,8 +520,8 @@ const JavaTutorDashboard = () => {
                     <YAxis domain={[0, 100]} />
                     <Tooltip formatter={(value) => [`${value}%`, 'Correct']} />
                     <Legend />
-                    <Line type="monotone" dataKey="character" stroke={COLORS.character} strokeWidth={2} name="Character Scaffolded" dot={{ r: 6 }} />
-                    <Line type="monotone" dataKey="nonChar" stroke={COLORS.nonChar} strokeWidth={2} name="Non-Character Scaffolded" dot={{ r: 6 }} />
+                    <Line type="monotone" dataKey="Persona" stroke={COLORS.Persona} strokeWidth={2} name="Persona Scaffolded" dot={{ r: 6 }} />
+                    <Line type="monotone" dataKey="nonChar" stroke={COLORS.nonChar} strokeWidth={2} name="Non-Persona Scaffolded" dot={{ r: 6 }} />
                     <Line type="monotone" dataKey="direct" stroke={COLORS.direct} strokeWidth={2} name="Direct Chat" dot={{ r: 6 }} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -546,7 +546,7 @@ const JavaTutorDashboard = () => {
                     <YAxis />
                     <Tooltip formatter={(value) => [`${value} pts/min`, 'Efficiency']} />
                     <Bar dataKey="efficiency" radius={[4, 4, 0, 0]}>
-                      <Cell fill={COLORS.character} />
+                      <Cell fill={COLORS.Persona} />
                       <Cell fill={COLORS.nonChar} />
                       <Cell fill={COLORS.direct} />
                     </Bar>
@@ -554,7 +554,7 @@ const JavaTutorDashboard = () => {
                 </ResponsiveContainer>
               </div>
               <p style={{ fontSize: '13px', color: '#6b7280', textAlign: 'center', marginTop: '8px' }}>
-                Non-Character Scaffolded is 2.7x more efficient than Direct Chat
+                Non-Persona Scaffolded is 2.7x more efficient than Direct Chat
               </p>
             </div>
 
@@ -572,7 +572,7 @@ const JavaTutorDashboard = () => {
                         <div style={{
                           ...styles.progressFill,
                           width: `${(cond.duration / 20) * 100}%`,
-                          background: i === 0 ? COLORS.character : i === 1 ? COLORS.nonChar : COLORS.direct
+                          background: i === 0 ? COLORS.Persona : i === 1 ? COLORS.nonChar : COLORS.direct
                         }}></div>
                       </div>
                     </div>
@@ -593,7 +593,7 @@ const JavaTutorDashboard = () => {
                         <div style={{
                           ...styles.progressFill,
                           width: `${(cond.messages / 35) * 100}%`,
-                          background: i === 0 ? COLORS.character : i === 1 ? COLORS.nonChar : COLORS.direct
+                          background: i === 0 ? COLORS.Persona : i === 1 ? COLORS.nonChar : COLORS.direct
                         }}></div>
                       </div>
                     </div>
@@ -633,8 +633,8 @@ const JavaTutorDashboard = () => {
                     <PolarGrid stroke="#e5e7eb" />
                     <PolarAngleAxis dataKey="metric" tick={{ fontSize: 12 }} />
                     <PolarRadiusAxis domain={[0, 5]} tick={{ fontSize: 10 }} />
-                    <Radar name="Character Scaffolded" dataKey="character" stroke={COLORS.character} fill={COLORS.character} fillOpacity={0.3} />
-                    <Radar name="Non-Character Scaffolded" dataKey="nonChar" stroke={COLORS.nonChar} fill={COLORS.nonChar} fillOpacity={0.3} />
+                    <Radar name="Persona Scaffolded" dataKey="Persona" stroke={COLORS.Persona} fill={COLORS.Persona} fillOpacity={0.3} />
+                    <Radar name="Non-Persona Scaffolded" dataKey="nonChar" stroke={COLORS.nonChar} fill={COLORS.nonChar} fillOpacity={0.3} />
                     <Radar name="Direct Chat" dataKey="direct" stroke={COLORS.direct} fill={COLORS.direct} fillOpacity={0.3} />
                     <Legend />
                   </RadarChart>
@@ -652,8 +652,8 @@ const JavaTutorDashboard = () => {
                     <YAxis dataKey="metric" type="category" width={100} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="character" fill={COLORS.character} name="Character Scaffolded" />
-                    <Bar dataKey="nonChar" fill={COLORS.nonChar} name="Non-Character Scaffolded" />
+                    <Bar dataKey="Persona" fill={COLORS.Persona} name="Persona Scaffolded" />
+                    <Bar dataKey="nonChar" fill={COLORS.nonChar} name="Non-Persona Scaffolded" />
                     <Bar dataKey="direct" fill={COLORS.direct} name="Direct Chat" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -670,7 +670,7 @@ const JavaTutorDashboard = () => {
                         <circle cx="60" cy="60" r="50" stroke="#e5e7eb" strokeWidth="10" fill="none" />
                         <circle
                           cx="60" cy="60" r="50"
-                          stroke={i === 0 ? COLORS.character : i === 1 ? COLORS.nonChar : COLORS.direct}
+                          stroke={i === 0 ? COLORS.Persona : i === 1 ? COLORS.nonChar : COLORS.direct}
                           strokeWidth="10"
                           fill="none"
                           strokeDasharray={`${cond.wouldUseAgain * 3.14} 314`}
